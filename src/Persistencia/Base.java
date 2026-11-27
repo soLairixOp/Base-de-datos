@@ -25,9 +25,9 @@ import javax.validation.constraints.Size;
 @Entity
 @Table(name = "base")
 @NamedQueries({
-    @NamedQuery(name = "Base.findAll", query = "SELECT b FROM Base b"),
-    @NamedQuery(name = "Base.findByCodBase", query = "SELECT b FROM Base b WHERE b.codBase = :codBase"),
-    @NamedQuery(name = "Base.findByNombre", query = "SELECT b FROM Base b WHERE b.nombre = :nombre")})
+    @NamedQuery(name = "Base.findAll", query = "SELECT b FROM Base b ORDER BY b.codBase ASC"),
+    @NamedQuery(name = "Base.findByCodBase", query = "SELECT b FROM Base b WHERE b.codBase = :codBase ORDER BY b.codBase ASC"),
+    @NamedQuery(name = "Base.findByNombre", query = "SELECT b FROM Base b WHERE b.nombre = :nombre ORDER BY b.codBase ASC")})
 public class Base implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -112,7 +112,7 @@ public class Base implements Serializable {
 
     @Override
     public String toString() {
-        return "Persistencia.Base[ codBase=" + codBase + " ]";
+        return "codBase: " + codBase + " nom: "+nombre;
     }
     
 }

@@ -4,6 +4,8 @@ import Jpa.exceptions.IllegalOrphanException;
 import Jpa.exceptions.NonexistentEntityException;
 import Persistencia.*;
 import Persistencia.Base;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ControJpa {
     BaseJpaController Bjpa = new BaseJpaController();
@@ -43,6 +45,19 @@ public class ControJpa {
             System.getLogger(ControJpa.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }
+    public Base traerBase(int id) {
+    return Bjpa.findBase(id);
+}
+
+public ArrayList<Base> traerListaBases() {
+
+    List<Base> listita = Bjpa.findBaseEntities();
+    
+    ArrayList<Base> listaBases = new ArrayList<Base>(listita);
+     listaBases.sort((a, b) -> a.getCodBase().compareTo(b.getCodBase()));
+
+    return listaBases;
+}
 //av
     public void crearAvion(Avion a) {
         try {
@@ -71,7 +86,20 @@ public class ControJpa {
             System.getLogger(ControJpa.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }
-//wei
+        public Avion traerAase(int id) {
+    return Ajpa.findAvion(id);
+}
+
+public ArrayList<Avion> traerListaAviones() {
+
+    List<Avion> listita = Ajpa.findAvionEntities();
+    
+    ArrayList<Avion> listaAviones = new ArrayList<Avion>(listita);
+     listaAviones.sort((a, b) -> a.getCodAvion().compareTo(b.getCodAvion()));
+
+    return listaAviones;
+}
+//Miembros
     public void crearMiembro(Miembro m) {
         try {
             Mjpa.create(m);
@@ -98,6 +126,21 @@ public class ControJpa {
         } catch (Exception ex) {
             System.getLogger(ControJpa.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
+}
+
+public Miembro traerMiembro(int id) {
+    return Mjpa.findMiembro(id);
+}
+
+public ArrayList<Miembro> traerListaMiembros() {
+    List<Miembro> listita = Mjpa.findMiembroEntities();
+
+    ArrayList<Miembro> listaMiembros = new ArrayList<>(listita);
+
+    listaMiembros.sort((a, b) ->
+        a.getCodMiembro().compareTo(b.getCodMiembro()));
+
+    return listaMiembros;
 }
 //pilotos
     public void crearPiloto(Piloto p) {
@@ -126,6 +169,21 @@ public class ControJpa {
             System.getLogger(ControJpa.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
 }
+
+public Piloto traerPiloto(int id) {
+    return Pjpa.findPiloto(id);
+}
+
+public ArrayList<Piloto> traerListaPilotos() {
+    List<Piloto> listita = Pjpa.findPilotoEntities();
+
+    ArrayList<Piloto> listaPilotos = new ArrayList<>(listita);
+
+    listaPilotos.sort((a, b) ->
+        a.getCodPiloto().compareTo(b.getCodPiloto()));
+
+    return listaPilotos;
+}
 //trip
     public void crearTripulacion(Tripulacion t) {
         try {
@@ -152,6 +210,18 @@ public class ControJpa {
         } catch (Exception ex) {
             System.getLogger(ControJpa.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
+}
+
+public Tripulacion traerTripulacion(TripulacionPK id) {
+    return Tjpa.findTripulacion(id);
+}
+
+public ArrayList<Tripulacion> traerListaTripulaciones() {
+    List<Tripulacion> listita = Tjpa.findTripulacionEntities();
+
+    ArrayList<Tripulacion> listaTripulaciones = new ArrayList<>(listita);
+
+    return listaTripulaciones;
 }
 //viaje
     public void crearViaje(Viaje vi) {
@@ -181,6 +251,18 @@ public class ControJpa {
             System.getLogger(ControJpa.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
 }
+
+public Viaje traerViaje(ViajePK id) {
+    return Vijpa.findViaje(id);
+}
+
+public ArrayList<Viaje> traerListaViajes() {
+    List<Viaje> listita = Vijpa.findViajeEntities();
+
+    ArrayList<Viaje> listaViajes = new ArrayList<>(listita);
+
+    return listaViajes;
+}
 //vuelo
     public void crearVuelo(Vuelo vu) {
         try {    
@@ -208,6 +290,22 @@ public class ControJpa {
         } catch (Exception ex) {
             System.getLogger(ControJpa.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
+        
 }
 
+
+public Vuelo traerVuelo(int id) {
+    return Vujpa.findVuelo(id);
+}
+
+public ArrayList<Vuelo> traerListaVuelos() {
+    List<Vuelo> listita = Vujpa.findVueloEntities();
+
+    ArrayList<Vuelo> listaVuelos = new ArrayList<>(listita);
+
+    listaVuelos.sort((a, b) ->
+        a.getNumVuelo().compareTo(b.getNumVuelo()));
+
+    return listaVuelos;
+}
 }
