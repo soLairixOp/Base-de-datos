@@ -142,7 +142,7 @@ public class Piloto implements Serializable {
 
     @Override
     public String toString() {
-        return "Persistencia.Piloto[ codPiloto=" + codPiloto + " ]";
+        return "Piloto[ codPiloto=" + codPiloto + " "+" nombre: "+nombreP+" mail: "+email+" horas: "+horas+" cobase: "+codBase+"]";
     }
     
 }

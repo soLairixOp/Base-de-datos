@@ -108,7 +108,7 @@ public class Avion implements Serializable {
 
     @Override
     public String toString() {
-        return "Persistencia.Avion[ codAvion=" + codAvion + " ]";
+        return String.valueOf(codAvion);
     }
     
 }

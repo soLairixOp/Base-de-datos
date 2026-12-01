@@ -3,10 +3,12 @@ package conexdb;
 import Jpa.ControJpa;
 import Persistencia.*;
 import Persistencia.Control;
+import com.aereolinea_bd_mysql.vista.VentanaPrincipal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.Persistence;
+import javax.swing.SwingUtilities;
 
 public class ConexDB {
 
@@ -86,6 +88,9 @@ System.out.println(Vuelos.size());
         View xd = new View();
         xd.setVisible(true);
         xd.setLocationRelativeTo(null);
+        
+
+        
     }
     //
     

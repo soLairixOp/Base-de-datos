@@ -1,8 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package conexdb;
+
+import Persistencia.*;
+import static Persistencia.Base_.codBase;
+import com.aereolinea_bd_mysql.vista.VentanaPrincipal;
+import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Date;
+import javax.swing.SwingUtilities;
 
 /**
  *
@@ -15,29 +20,44 @@ public class View extends javax.swing.JFrame {
     /**
      * Creates new form View
      */
+    private LocalDateTime fecha;
+        Control cot = new Control();
+        
+
+ArrayList<Base> Bases = cot.traerListaBases();
+
+ArrayList<Avion> Aviones = cot.traerListaAviones();
+
+ArrayList<Miembro> Miembros = cot.traerListaMiembros();
+
+ArrayList<Piloto> Pilotos = cot.traerListaPilotos();
+
+ArrayList<Tripulacion> Tripulaciones = cot.traerListaTripulaciones();
+
+ArrayList<Viaje> Viajes = cot.traerListaViajes();
+
+ArrayList<Vuelo> Vuelos = cot.traerListaVuelos();
+        int na = Aviones.size();
+        int nb = Bases.size();
+        int np = Pilotos.size();
+        int nm = Miembros.size();
+        int nt = Tripulaciones.size();
+        int nv = Viajes.size();
+        int nvv = Vuelos.size()+1999;
+        
+
     public View() {
         initComponents();
-        nBase.setText("Nombre de la base");
-    nBase.setForeground(java.awt.Color.GRAY);
-
-    nBase.addFocusListener(new java.awt.event.FocusAdapter() {
-        @Override
-        public void focusGained(java.awt.event.FocusEvent e) {
-            if (nBase.getText().equals("Nombre de la base")) {
-                nBase.setText("");
-                nBase.setForeground(java.awt.Color.BLACK);
-            }
-        }
-
-        @Override
-        public void focusLost(java.awt.event.FocusEvent e) {
-            if (nBase.getText().isEmpty()) {
-                nBase.setText("Escribe tu nombre");
-                nBase.setForeground(java.awt.Color.GRAY);
-            }
-        }
-    });
+        Bases = cot.traerListaBases();
+        Aviones = cot.traerListaAviones();
+        Miembros = cot.traerListaMiembros();
+        Pilotos = cot.traerListaPilotos();
+        Tripulaciones = cot.traerListaTripulaciones();
+        Viajes = cot.traerListaViajes();
+        Vuelos = cot.traerListaVuelos();
+        System.out.println(nvv);
     }
+        
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -51,122 +71,752 @@ public class View extends javax.swing.JFrame {
         jTextField1 = new javax.swing.JTextField();
         jTabbedPane1 = new javax.swing.JTabbedPane();
         jPanel1 = new javax.swing.JPanel();
-        opt = new javax.swing.JLabel();
-        opt1 = new javax.swing.JLabel();
-        opt2 = new javax.swing.JLabel();
-        opt3 = new javax.swing.JLabel();
-        opt4 = new javax.swing.JLabel();
-        opt5 = new javax.swing.JLabel();
-        opt6 = new javax.swing.JLabel();
         nBase = new javax.swing.JTextField();
+        AC = new javax.swing.JButton();
+        AC1 = new javax.swing.JButton();
+        AC2 = new javax.swing.JButton();
+        AC3 = new javax.swing.JButton();
+        AC4 = new javax.swing.JButton();
+        AC5 = new javax.swing.JButton();
+        dAvion = new javax.swing.JTextField();
+        dAvion1 = new javax.swing.JTextField();
+        dPiloto = new javax.swing.JTextField();
+        dPiloto1 = new javax.swing.JTextField();
+        dPiloto2 = new javax.swing.JTextField();
+        dPiloto3 = new javax.swing.JTextField();
+        dTrip = new javax.swing.JTextField();
+        dMiembro = new javax.swing.JTextField();
+        dViaje = new javax.swing.JTextField();
+        dVuelo = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
+        dTrip2 = new javax.swing.JTextField();
+        dTrip3 = new javax.swing.JTextField();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        Lmiembro = new javax.swing.JLabel();
+        Lviaje = new javax.swing.JLabel();
+        Lvuelo = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        dVuelo1 = new javax.swing.JTextField();
+        dVuelo2 = new javax.swing.JTextField();
+        bola = new javax.swing.JLabel();
+        dViaje1 = new javax.swing.JTextField();
+        dViaje4 = new javax.swing.JTextField();
+        Lviaje2 = new javax.swing.JLabel();
+        jButton5 = new javax.swing.JButton();
+        dViajef = new javax.swing.JTextField();
+        opt14 = new javax.swing.JLabel();
+        opt15 = new javax.swing.JLabel();
+        opt16 = new javax.swing.JLabel();
+        opt17 = new javax.swing.JLabel();
+        opt18 = new javax.swing.JLabel();
+        opt19 = new javax.swing.JLabel();
+        opt20 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
+        jPanel3 = new javax.swing.JPanel();
+        opt7 = new javax.swing.JLabel();
+        opt8 = new javax.swing.JLabel();
+        opt9 = new javax.swing.JLabel();
+        opt10 = new javax.swing.JLabel();
+        opt11 = new javax.swing.JLabel();
+        opt12 = new javax.swing.JLabel();
+        opt13 = new javax.swing.JLabel();
+        nBase1 = new javax.swing.JTextField();
+        AC6 = new javax.swing.JButton();
+        InsAvion = new javax.swing.JButton();
+        insP = new javax.swing.JButton();
+        AC9 = new javax.swing.JButton();
+        AC10 = new javax.swing.JButton();
+        AC11 = new javax.swing.JButton();
+        dAvion2 = new javax.swing.JTextField();
+        dAvion3 = new javax.swing.JTextField();
+        dPiloto4 = new javax.swing.JTextField();
+        dPiloto5 = new javax.swing.JTextField();
+        dPiloto6 = new javax.swing.JTextField();
+        dPiloto7 = new javax.swing.JTextField();
+        dMiembro1 = new javax.swing.JTextField();
+        txtAvion = new javax.swing.JTextField();
+        txtCiudadIni = new javax.swing.JTextField();
+        jButton2 = new javax.swing.JButton();
+        tTel = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        Lmiembro1 = new javax.swing.JLabel();
+        Lviaje1 = new javax.swing.JLabel();
+        Lvuelo1 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        txtDestino = new javax.swing.JTextField();
+        txtHora1 = new javax.swing.JTextField();
+        txtPiloto = new javax.swing.JTextField();
+        AC12 = new javax.swing.JButton();
+        AC13 = new javax.swing.JButton();
+        AC14 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        AC15 = new javax.swing.JButton();
+        BuscarAv = new javax.swing.JButton();
+        buscaP = new javax.swing.JButton();
+        Busqueda = new javax.swing.JTextField();
+        jLabel9 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        Busqueda1 = new javax.swing.JTextField();
+        jLabel11 = new javax.swing.JLabel();
+        Busqueda2 = new javax.swing.JTextField();
+        tMiembro = new javax.swing.JTextField();
+        jLabel12 = new javax.swing.JLabel();
+        Busqueda4 = new javax.swing.JTextField();
+        jLabel13 = new javax.swing.JLabel();
+        txtNumVuelo = new javax.swing.JTextField();
+        jLabel14 = new javax.swing.JLabel();
+        txtIdVuelo = new javax.swing.JTextField();
+        jLabel15 = new javax.swing.JLabel();
+        jButton4 = new javax.swing.JButton();
+        txtFecha = new javax.swing.JTextField();
+        tFecha = new javax.swing.JTextField();
+        tVuelo = new javax.swing.JTextField();
 
         jTextField1.setText("jTextField1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        opt.setText("Base");
-
-        opt1.setText("Avion");
-
-        opt2.setText("Piloto");
-
-        opt3.setText("Tripulacion");
-
-        opt4.setText("Miembro");
-
-        opt5.setText("Viaje");
-
-        opt6.setText("Vuelo");
-
-        nBase.setText("Nombre de la base");
         nBase.addActionListener(this::nBaseActionPerformed);
 
-        jButton1.setText("jButton1");
+        AC.setText("Insertar");
+        AC.addActionListener(this::ACActionPerformed);
 
-        jButton2.setText("jButton2");
+        AC1.setText("Insertar");
+        AC1.addActionListener(this::AC1ActionPerformed);
 
-        jButton3.setText("jButton3");
+        AC2.setText("Insertar");
+        AC2.addActionListener(this::AC2ActionPerformed);
 
-        jButton4.setText("jButton4");
+        AC3.setText("Insertar");
+        AC3.addActionListener(this::AC3ActionPerformed);
+
+        AC4.setText("Insertar");
+        AC4.addActionListener(this::AC4ActionPerformed);
+
+        AC5.setText("Insertar");
+        AC5.addActionListener(this::AC5ActionPerformed);
+
+        dAvion.addActionListener(this::dAvionActionPerformed);
+
+        dAvion1.addActionListener(this::dAvion1ActionPerformed);
+
+        dPiloto2.addActionListener(this::dPiloto2ActionPerformed);
+
+        dPiloto3.addActionListener(this::dPiloto3ActionPerformed);
+
+        dMiembro.addActionListener(this::dMiembroActionPerformed);
+
+        dVuelo.addActionListener(this::dVueloActionPerformed);
+
+        jButton1.setText("Insertar");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+
+        jLabel1.setText("Nombre base");
+
+        jLabel2.setText("Tipo                   Codigo de base");
+
+        jLabel3.setText("IDvuelo                   IDmiembro        Tel");
+
+        Lmiembro.setText("Nombre");
+
+        Lviaje.setText("no.Vuelo");
+
+        Lvuelo.setText("Ciudad inicial                              Destino                                            Hora (HH-MM-SS)");
+
+        jLabel7.setText("Nombre                                                                 @email                               Horas                  Codigo de base");
+
+        dVuelo2.addActionListener(this::dVuelo2ActionPerformed);
+
+        Lviaje2.setText("ID avion            ID piloto                   Fecha(AAAA-MM-DD)");
+
+        jButton5.setText("Reportes");
+        jButton5.addActionListener(this::jButton5ActionPerformed);
+
+        opt14.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        opt14.setForeground(new java.awt.Color(0, 0, 255));
+        opt14.setText("Base");
+
+        opt15.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        opt15.setForeground(new java.awt.Color(0, 0, 255));
+        opt15.setText("Avion");
+
+        opt16.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        opt16.setForeground(new java.awt.Color(0, 0, 255));
+        opt16.setText("Piloto");
+
+        opt17.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        opt17.setForeground(new java.awt.Color(0, 0, 255));
+        opt17.setText("Tripulacion");
+
+        opt18.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        opt18.setForeground(new java.awt.Color(0, 0, 255));
+        opt18.setText("Miembro");
+
+        opt19.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        opt19.setForeground(new java.awt.Color(0, 0, 255));
+        opt19.setText("Viaje");
+
+        opt20.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        opt20.setForeground(new java.awt.Color(0, 0, 255));
+        opt20.setText("Vuelo");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
+                .addComponent(dVuelo, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(dVuelo1, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(dVuelo2, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(opt, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(opt14, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(44, 44, 44)
+                        .addComponent(AC))
+                    .addComponent(dMiembro, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(opt20, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jButton1))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(opt1, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap()
+                        .addComponent(opt19, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(31, 31, 31)
+                        .addComponent(AC5))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(opt17)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jButton2))
+                        .addComponent(AC3))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(opt2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(3, 3, 3)
+                        .addComponent(opt18)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(AC4))
+                    .addComponent(Lmiembro, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(dTrip, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(32, 32, 32)
+                        .addComponent(dTrip2, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jButton3))
-                    .addComponent(opt5, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(opt6, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(dTrip3, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(opt4)
-                        .addGap(96, 96, 96)
-                        .addComponent(jButton4))
-                    .addComponent(nBase, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(opt3))
-                .addContainerGap(320, Short.MAX_VALUE))
+                        .addContainerGap()
+                        .addComponent(opt16, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(AC2))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(dPiloto, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(dPiloto1, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(dPiloto2, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(37, 37, 37)
+                        .addComponent(dPiloto3, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(dAvion, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(opt15, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(dAvion1, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(AC1)))
+                    .addComponent(jLabel7)
+                    .addComponent(jLabel2)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(nBase, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 493, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(bola, javax.swing.GroupLayout.PREFERRED_SIZE, 733, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(dViaje, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(Lviaje, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(18, 18, 18)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(dViaje1, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(dViaje4, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(27, 27, 27)
+                                        .addComponent(dViajef))
+                                    .addComponent(Lviaje2)))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(Lvuelo)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 588, Short.MAX_VALUE)
+                                .addComponent(jButton5)))))
+                .addGap(25, 25, 25))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(11, 11, 11)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(opt)
-                    .addComponent(jButton1))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(nBase, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(7, 7, 7)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(opt1)
-                    .addComponent(jButton2))
-                .addGap(33, 33, 33)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(opt2)
-                    .addComponent(jButton3))
-                .addGap(48, 48, 48)
-                .addComponent(opt3)
+                .addContainerGap(25, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(41, 41, 41)
-                        .addComponent(opt4))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(21, 21, 21)
-                        .addComponent(jButton4)))
-                .addGap(47, 47, 47)
-                .addComponent(opt5)
-                .addGap(47, 47, 47)
-                .addComponent(opt6)
-                .addContainerGap(52, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(bola, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(AC)
+                            .addComponent(opt14))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel1)
+                        .addGap(7, 7, 7)
+                        .addComponent(nBase, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(AC1)
+                            .addComponent(opt15))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(dAvion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dAvion1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(AC2)
+                            .addComponent(opt16))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel7)
+                        .addGap(6, 6, 6)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(dPiloto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dPiloto1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dPiloto2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dPiloto3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(AC3)
+                            .addComponent(opt17))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel3)
+                        .addGap(8, 8, 8)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(dTrip, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dTrip2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dTrip3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(AC4)
+                            .addComponent(opt18))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Lmiembro)
+                        .addGap(1, 1, 1)
+                        .addComponent(dMiembro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(AC5)
+                            .addComponent(opt19))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(Lviaje)
+                            .addComponent(Lviaje2))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(dViaje, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dViaje1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dViaje4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dViajef, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jButton1)
+                            .addComponent(opt20))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Lvuelo)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(dVuelo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dVuelo1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dVuelo2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(jButton5)
+                        .addContainerGap())))
         );
 
         jTabbedPane1.addTab("Insertar", jPanel1);
+
+        opt7.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        opt7.setForeground(new java.awt.Color(0, 0, 255));
+        opt7.setText("Base");
+
+        opt8.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        opt8.setForeground(new java.awt.Color(0, 0, 255));
+        opt8.setText("Avion");
+
+        opt9.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        opt9.setForeground(new java.awt.Color(0, 0, 255));
+        opt9.setText("Piloto");
+
+        opt10.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        opt10.setForeground(new java.awt.Color(0, 0, 255));
+        opt10.setText("Tripulacion");
+
+        opt11.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        opt11.setForeground(new java.awt.Color(0, 0, 255));
+        opt11.setText("Miembro");
+
+        opt12.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        opt12.setForeground(new java.awt.Color(0, 0, 255));
+        opt12.setText("Viaje");
+
+        opt13.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        opt13.setForeground(new java.awt.Color(0, 0, 255));
+        opt13.setText("Vuelo");
+
+        nBase1.addActionListener(this::nBase1ActionPerformed);
+
+        AC6.setText("Insertar");
+        AC6.addActionListener(this::AC6ActionPerformed);
+
+        InsAvion.setText("Insertar");
+        InsAvion.addActionListener(this::InsAvionActionPerformed);
+
+        insP.setText("Insertar");
+        insP.addActionListener(this::insPActionPerformed);
+
+        AC9.setText("Insertar");
+        AC9.addActionListener(this::AC9ActionPerformed);
+
+        AC10.setText("Insertar");
+        AC10.addActionListener(this::AC10ActionPerformed);
+
+        AC11.setText("Insertar");
+        AC11.addActionListener(this::AC11ActionPerformed);
+
+        dAvion2.addActionListener(this::dAvion2ActionPerformed);
+
+        dAvion3.addActionListener(this::dAvion3ActionPerformed);
+
+        dPiloto6.addActionListener(this::dPiloto6ActionPerformed);
+
+        dPiloto7.addActionListener(this::dPiloto7ActionPerformed);
+
+        dMiembro1.addActionListener(this::dMiembro1ActionPerformed);
+
+        txtCiudadIni.addActionListener(this::txtCiudadIniActionPerformed);
+
+        jButton2.setText("Insertar");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
+
+        jLabel4.setText("Nombre base");
+
+        jLabel5.setText("Tipo                   Codigo de base");
+
+        jLabel6.setText("Tel");
+
+        Lmiembro1.setText("Nombre");
+
+        Lviaje1.setText("ID avion            ID piloto                ");
+
+        Lvuelo1.setText("Ciudad inicial                              Destino                                            Hora (HH-MM-SS)");
+
+        jLabel8.setText("Nombre                                                                 @email                               Horas                  Codigo de base");
+
+        txtHora1.addActionListener(this::txtHora1ActionPerformed);
+
+        AC12.setText("Buscar");
+        AC12.addActionListener(this::AC12ActionPerformed);
+
+        AC13.setText("Buscar");
+        AC13.addActionListener(this::AC13ActionPerformed);
+
+        AC14.setText("Buscar");
+        AC14.addActionListener(this::AC14ActionPerformed);
+
+        jButton3.setText("Buscar");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+
+        AC15.setText("Buscar");
+        AC15.addActionListener(this::AC15ActionPerformed);
+
+        BuscarAv.setText("Buscar");
+        BuscarAv.addActionListener(this::BuscarAvActionPerformed);
+
+        buscaP.setText("Buscar");
+        buscaP.addActionListener(this::buscaPActionPerformed);
+
+        jLabel9.setText("ID base");
+
+        jLabel10.setText("ID Av");
+
+        jLabel11.setText("ID Pi");
+
+        jLabel12.setText("Vuelo, Fecha, Miembro");
+
+        jLabel13.setText("ID M");
+
+        jLabel14.setText("ID Vi,fecha");
+
+        jLabel15.setText("ID Vu");
+
+        jButton4.setText("Reportes");
+        jButton4.addActionListener(this::jButton4ActionPerformed);
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(opt13, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(opt12, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(opt11)
+                            .addComponent(jLabel5)
+                            .addComponent(nBase1, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dMiembro1, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Lmiembro1, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(dPiloto4, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(dPiloto5, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(dPiloto6, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(37, 37, 37)
+                                .addComponent(dPiloto7, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(dAvion2, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(opt8, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(dAvion3, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(opt9, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(opt7, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel8)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel3Layout.createSequentialGroup()
+                                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                                                .addGap(0, 0, Short.MAX_VALUE)
+                                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                                                        .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                        .addGap(2, 2, 2)
+                                                        .addComponent(txtNumVuelo, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                        .addComponent(txtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                        .addGap(12, 12, 12))
+                                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                                                        .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                                        .addComponent(Busqueda1, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                        .addGap(18, 18, 18))))
+                                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                                                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 493, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                        .addGap(18, 357, Short.MAX_VALUE)
+                                                        .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                                        .addComponent(Busqueda2, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                                                        .addGap(0, 0, Short.MAX_VALUE)
+                                                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                                                                .addComponent(jLabel9)
+                                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                                                .addComponent(Busqueda, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                                                                .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                                                .addComponent(txtIdVuelo, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                                                                .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                                                .addComponent(Busqueda4, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                                .addGap(18, 18, 18)))
+                                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(buscaP)
+                                            .addComponent(jButton3)
+                                            .addComponent(AC14)
+                                            .addComponent(AC13)
+                                            .addComponent(BuscarAv)
+                                            .addComponent(AC15)))
+                                    .addGroup(jPanel3Layout.createSequentialGroup()
+                                        .addComponent(Lvuelo1)
+                                        .addGap(0, 0, Short.MAX_VALUE)))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(insP, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jButton2, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(AC11, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(AC10, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(InsAvion, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(AC6, javax.swing.GroupLayout.Alignment.TRAILING)))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(Lviaje1, javax.swing.GroupLayout.PREFERRED_SIZE, 258, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(jPanel3Layout.createSequentialGroup()
+                                        .addComponent(txtAvion, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(txtPiloto, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(tTel, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(opt10)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel12)
+                        .addGap(18, 18, 18)
+                        .addComponent(tVuelo, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(tFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(tMiembro, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(AC12)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(AC9))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(txtCiudadIni, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtDestino, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(txtHora1, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(320, 320, 320)
+                        .addComponent(jButton4)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addContainerGap(55, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                        .addComponent(opt7)
+                        .addGap(13, 13, 13)
+                        .addComponent(jLabel4)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(nBase1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(opt8)
+                        .addGap(13, 13, 13)
+                        .addComponent(jLabel5)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(dAvion2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dAvion3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(opt9)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel8)
+                        .addGap(6, 6, 6)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(dPiloto4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dPiloto5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dPiloto6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(dPiloto7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(AC15)
+                            .addComponent(Busqueda, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel9)
+                            .addComponent(AC6))
+                        .addGap(78, 78, 78)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(BuscarAv)
+                            .addComponent(Busqueda1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel10)
+                            .addComponent(InsAvion))
+                        .addGap(40, 40, 40)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(buscaP)
+                            .addComponent(Busqueda2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel11)
+                            .addComponent(insP))
+                        .addGap(56, 56, 56)))
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(opt10)
+                        .addGap(13, 13, 13)
+                        .addComponent(jLabel6)
+                        .addGap(8, 8, 8)
+                        .addComponent(tTel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(opt11)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Lmiembro1)
+                        .addGap(1, 1, 1)
+                        .addComponent(dMiembro1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(opt12)
+                        .addGap(25, 25, 25)
+                        .addComponent(Lviaje1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtAvion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtPiloto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(10, 10, 10)
+                        .addComponent(opt13)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Lvuelo1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtCiudadIni, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtDestino, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtHora1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(AC12)
+                                .addComponent(AC9))
+                            .addComponent(tMiembro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(jLabel12)
+                                .addComponent(tVuelo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(tFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(58, 58, 58)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(AC13)
+                            .addComponent(AC10)
+                            .addComponent(Busqueda4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel13))
+                        .addGap(51, 51, 51)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(AC14)
+                            .addComponent(jLabel14)
+                            .addComponent(txtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtNumVuelo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(AC11))
+                        .addGap(62, 62, 62)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jButton3)
+                            .addComponent(txtIdVuelo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel15)
+                            .addComponent(jButton2))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 21, Short.MAX_VALUE)
+                        .addComponent(jButton4)
+                        .addContainerGap())))
+        );
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 388, Short.MAX_VALUE)
+            .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 253, Short.MAX_VALUE)
+            .addComponent(jPanel3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         jTabbedPane1.addTab("Modificar", jPanel2);
@@ -195,47 +845,755 @@ public class View extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_nBaseActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void AC4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AC4ActionPerformed
+        // TODO add your handling code here:
+        nm = nm+1;
+        Miembro m = new Miembro(nm);
+        m.setNombreM(dMiembro.getText());
+        cot.crearMiembro(m);
+    }//GEN-LAST:event_AC4ActionPerformed
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new View().setVisible(true));
+    private void dPiloto2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dPiloto2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dPiloto2ActionPerformed
+
+    private void dPiloto3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dPiloto3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dPiloto3ActionPerformed
+
+    private void ACActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ACActionPerformed
+        // TODO add your handling code here:
+try{
+    nb = nb +1;
+    Base b = new Base(nb, nBase.getText());
+
+    cot.crearBase(b);
+
+    bola.setText("Base creada correctamente");
+
+}catch(Exception e){
+    System.out.println("entro?");
+    bola.setText("La base ya existe o los datos no son validos");
+}
+        
+    }//GEN-LAST:event_ACActionPerformed
+
+    private void dAvionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dAvionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dAvionActionPerformed
+
+    private void dVueloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dVueloActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dVueloActionPerformed
+
+    private void dVuelo2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dVuelo2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dVuelo2ActionPerformed
+
+    private void dMiembroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dMiembroActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dMiembroActionPerformed
+
+    private void dAvion1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dAvion1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dAvion1ActionPerformed
+
+    private void AC1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AC1ActionPerformed
+        // TODO add your handling code here:
+        int codBase = Integer.parseInt(dAvion1.getText().trim());
+      Base base = cot.traerBase(codBase);
+      
+      na = na+1;
+try{
+    Avion a = new Avion();
+    a.setCodAvion(na);
+    a.setTipo(dAvion.getText().trim());
+    a.setCodBase(base);
+
+    cot.crearAvion(a);
+bola.setText("Avion creado correctamente");
+
+}catch(Exception e){
+    bola.setText("El avion ya existe o los datos no son validos");
+} 
+    }//GEN-LAST:event_AC1ActionPerformed
+
+    private void AC2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AC2ActionPerformed
+        // TODO add your handling code here:
+                int codBase = Integer.parseInt(dPiloto3.getText().trim());
+
+    Base base = cot.traerBase(codBase);
+    np = np+1;
+        Piloto p = new Piloto(np,dPiloto.getText().trim(),dPiloto1.getText().trim());
+        try {
+    p.setHoras(Integer.parseInt(dPiloto2.getText().trim()));
+} catch (NumberFormatException e) {
+    bola.setText("Las horas deben ser un número entero");
+}
+        p.setCodBase(base);
+        cot.crearPiloto(p);
+        bola.setText("Piloto creado correctamente");
+        
+    }//GEN-LAST:event_AC2ActionPerformed
+
+    private void AC5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AC5ActionPerformed
+        // TODO add your handling code here:
+
+   try {
+
+    int numVuelo = Integer.parseInt(dViaje.getText().trim());
+
+    int codAvion = Integer.parseInt(dViaje1.getText().trim());
+
+    int codPiloto = Integer.parseInt(dViaje4.getText().trim());
+
+    Date fecha =
+        new SimpleDateFormat("yyyy-MM-dd")
+        .parse(dViajef.getText().trim());
+
+    Viaje v = new Viaje(numVuelo, fecha);
+
+    v.setCodAvion(cot.traerAvion(codAvion));
+
+    v.setCodPiloto(cot.traerPiloto(codPiloto));
+
+    v.setVuelo(cot.traerVuelo(numVuelo));
+
+    cot.crearViaje(v);
+
+    bola.setText("Viaje creado correctamente");
+
+} catch (Exception e) {
+
+    e.printStackTrace();
+
+    bola.setText("Error al crear el viaje");
+
+}
+    
+    
+    }//GEN-LAST:event_AC5ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        try {
+nvv = nvv+1;
+        Vuelo v = new Vuelo();
+
+        v.setNumVuelo(nvv);
+
+        v.setCiuIni(dVuelo.getText().trim());
+
+        v.setCiuDes(dVuelo1.getText().trim());
+
+        SimpleDateFormat formato = new SimpleDateFormat("HH-mm-ss");
+
+        v.setHora(formato.parse(dVuelo2.getText().trim()));
+
+        cot.crearVuelo(v);
+
+        bola.setText("Vuelo creado correctamente");
+
+    } catch (Exception e) {
+
+        bola.setText("Hora inválida. Use HH-MM-SS");
+
+    }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void AC3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AC3ActionPerformed
+        // TODO add your handling code here:
+
+    try {
+
+        int numVuelo = Integer.parseInt(dTrip.getText().trim());
+        int codMiembro = Integer.parseInt(dTrip2.getText().trim());
+        long tel = Long.parseLong(dTrip3.getText().trim());
+
+        Viaje viaje = null;
+
+        for (Viaje v : Viajes) {
+
+            if (v.getViajePK().getNumVuelo() == numVuelo) {
+                viaje = v;
+                break;
+            }
+        }
+
+        if (viaje == null) {
+            bola.setText("No existe un viaje para ese vuelo");
+            return;
+        }
+
+        Miembro miembro = cot.traerMiembro(codMiembro);
+
+        if (miembro == null) {
+            bola.setText("El miembro no existe");
+            return;
+        }
+
+        Tripulacion t = new Tripulacion(
+                numVuelo,
+                viaje.getViajePK().getFecha(),
+                codMiembro
+        );
+
+        t.setTel(tel);
+        t.setMiembro(miembro);
+        t.setViaje(viaje);
+
+        cot.crearTripulacion(t);
+
+        bola.setText("Tripulación creada correctamente");
+
+    } catch (Exception e) {
+
+        e.printStackTrace();
+        bola.setText("Error al crear la tripulación");
+
+    }
+    }//GEN-LAST:event_AC3ActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        // TODO add your handling code here:
+                SwingUtilities.invokeLater(() -> {
+            VentanaPrincipal ventana = new VentanaPrincipal();
+            ventana.setVisible(true);
+        });
+    }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        // TODO add your handling code here:
+        SwingUtilities.invokeLater(() -> {
+            VentanaPrincipal ventana = new VentanaPrincipal();
+            ventana.setVisible(true);
+        });
+    }//GEN-LAST:event_jButton4ActionPerformed
+
+    private void buscaPActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscaPActionPerformed
+        // TODO add your handling code here:
+        int idp = Integer.parseInt(Busqueda2.getText());
+        Piloto p = cot.traerPiloto(idp);
+        Base b = p.getCodBase();
+        dPiloto4.setText(p.getNombreP());
+        dPiloto5.setText(p.getEmail());
+        dPiloto6.setText(String.valueOf(p.getHoras()));
+        dPiloto7.setText(String.valueOf(b.getCodBase()));
+    }//GEN-LAST:event_buscaPActionPerformed
+
+    private void BuscarAvActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BuscarAvActionPerformed
+        // TODO add your handling code here:
+
+        int idb = Integer.parseInt(Busqueda1.getText());
+        Avion av = cot.traerAvion(idb);
+        Base b = av.getCodBase();
+        dAvion2.setText(av.getTipo());
+        dAvion3.setText(String.valueOf(b.getCodBase()));
+    }//GEN-LAST:event_BuscarAvActionPerformed
+
+    private void AC15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AC15ActionPerformed
+        // TODO add your handling code here:
+        int idb = Integer.parseInt(Busqueda.getText());
+        Base b = cot.traerBase(idb);
+        nBase1.setText(b.getNombre());
+    }//GEN-LAST:event_AC15ActionPerformed
+
+    private void AC14ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AC14ActionPerformed
+        // TODO add your handling code here:
+      try {
+
+    int numVuelo =
+            Integer.parseInt(txtNumVuelo.getText().trim());
+
+    Date fecha =
+            new SimpleDateFormat("yyyy-MM-dd")
+            .parse(txtFecha.getText().trim());
+
+    ViajePK pk = new ViajePK(numVuelo, fecha);
+
+    Viaje vi = cot.traerViaje(pk);
+
+    if (vi == null) {
+
+        bola.setText("Viaje no encontrado");
+        return;
     }
 
+    txtAvion.setText(
+            String.valueOf(
+                    vi.getCodAvion().getCodAvion()
+            )
+    );
+
+    txtPiloto.setText(
+            String.valueOf(
+                    vi.getCodPiloto().getCodPiloto()
+            )
+    );
+
+    bola.setText("Viaje encontrado");
+
+} catch (Exception e) {
+
+    e.printStackTrace();
+
+    bola.setText("Error al buscar");
+
+}
+    }//GEN-LAST:event_AC14ActionPerformed
+
+    private void AC13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AC13ActionPerformed
+        // TODO add your handling code here:
+        int idm = Integer.parseInt(Busqueda4.getText());
+        Miembro m = cot.traerMiembro(idm);
+        dMiembro1.setText(String.valueOf(m.getNombreM()));
+    }//GEN-LAST:event_AC13ActionPerformed
+
+    private void AC12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AC12ActionPerformed
+        // TODO add your handling code here:
+        try {
+
+    int numVuelo =
+            Integer.parseInt(tVuelo.getText().trim());
+
+    Date fecha =
+            new SimpleDateFormat("yyyy-MM-dd")
+            .parse(tFecha.getText().trim());
+
+    int codMiembro =
+            Integer.parseInt(tMiembro.getText().trim());
+
+    TripulacionPK pk =
+            new TripulacionPK(
+                    numVuelo,
+                    fecha,
+                    codMiembro
+            );
+
+    Tripulacion t =
+            cot.traerTripulacion(pk);
+
+    if(t == null){
+
+        bola.setText("Tripulación no encontrada");
+        return;
+    }
+
+    tTel.setText(
+            String.valueOf(
+                    t.getTel()
+            )
+    );
+
+    bola.setText("Tripulación encontrada");
+
+} catch(Exception e){
+
+    e.printStackTrace();
+
+    bola.setText("Error al buscar");
+
+}
+
+    }//GEN-LAST:event_AC12ActionPerformed
+
+    private void txtHora1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtHora1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtHora1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+        try {
+
+    int idVuelo =
+            Integer.parseInt(
+                    txtIdVuelo.getText().trim()
+            );
+
+    Vuelo v =
+            cot.traerVuelo(idVuelo);
+
+    if (v == null) {
+
+        bola.setText("Vuelo no encontrado");
+        return;
+    }
+
+    v.setCiuIni(
+            txtCiudadIni.getText().trim()
+    );
+
+    v.setCiuDes(
+            txtDestino.getText().trim()
+    );
+
+    Date horaNueva =
+            new java.text.SimpleDateFormat("HH-mm-ss")
+            .parse(txtHora1.getText().trim());
+
+    v.setHora(horaNueva);
+
+    cot.editVuelo(v);
+
+    bola.setText("Vuelo actualizado correctamente");
+
+} catch (Exception e) {
+
+    e.printStackTrace();
+
+    bola.setText("Error al actualizar");
+
+}
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void txtCiudadIniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCiudadIniActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtCiudadIniActionPerformed
+
+    private void dMiembro1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dMiembro1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dMiembro1ActionPerformed
+
+    private void dPiloto7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dPiloto7ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dPiloto7ActionPerformed
+
+    private void dPiloto6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dPiloto6ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dPiloto6ActionPerformed
+
+    private void dAvion3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dAvion3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dAvion3ActionPerformed
+
+    private void dAvion2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dAvion2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dAvion2ActionPerformed
+
+    private void AC11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AC11ActionPerformed
+        // TODO add your handling code here:
+        try {
+
+    int numVuelo =
+            Integer.parseInt(txtNumVuelo.getText().trim());
+
+    Date fecha =
+            new SimpleDateFormat("yyyy-MM-dd")
+            .parse(txtFecha.getText().trim());
+
+    ViajePK pk = new ViajePK(numVuelo, fecha);
+
+    Viaje vi = cot.traerViaje(pk);
+
+    if (vi == null) {
+
+        bola.setText("Viaje no encontrado");
+        return;
+    }
+
+    int codAvion =
+            Integer.parseInt(txtAvion.getText().trim());
+
+    int codPiloto =
+            Integer.parseInt(txtPiloto.getText().trim());
+
+    vi.setCodAvion(
+            cot.traerAvion(codAvion)
+    );
+
+    vi.setCodPiloto(
+            cot.traerPiloto(codPiloto)
+    );
+
+    cot.editViaje(vi);
+
+    bola.setText("Viaje actualizado correctamente");
+
+} catch (Exception e) {
+
+    e.printStackTrace();
+
+    bola.setText("Error al actualizar");
+
+}
+    }//GEN-LAST:event_AC11ActionPerformed
+
+    private void AC10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AC10ActionPerformed
+        // TODO add your handling code here:
+        int idm = Integer.parseInt(Busqueda4.getText());
+        Miembro m = cot.traerMiembro(idm);
+        m.setNombreM(dMiembro1.getText());
+        cot.editMiembro(m);
+    }//GEN-LAST:event_AC10ActionPerformed
+
+    private void insPActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_insPActionPerformed
+        // TODO add your handling code here:
+
+try {
+
+    int idp = Integer.parseInt(Busqueda2.getText().trim());
+
+    Piloto p = cot.traerPiloto(idp);
+
+    p.setNombreP(dPiloto4.getText().trim());
+
+    p.setEmail(dPiloto5.getText().trim());
+
+    p.setHoras(
+        Integer.parseInt(dPiloto6.getText().trim())
+    );
+
+    int codBase =
+        Integer.parseInt(dPiloto7.getText().trim());
+
+    Base base = cot.traerBase(codBase);
+
+    p.setCodBase(base);
+
+    cot.editPiloto(p);
+
+    bola.setText("Piloto actualizado");
+
+} catch (Exception e) {
+
+    e.printStackTrace();
+
+    bola.setText("Error al actualizar");
+
+}
+
+    }//GEN-LAST:event_insPActionPerformed
+
+    private void InsAvionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InsAvionActionPerformed
+        // TODO add your handling code here:
+        int idb = Integer.parseInt(Busqueda1.getText());
+
+        Avion av = cot.traerAvion(idb);
+
+        av.setTipo(dAvion2.getText());
+
+        int codBase = Integer.parseInt(dAvion3.getText().trim());
+
+        Base base = cot.traerBase(codBase);
+
+        av.setCodBase(base);
+
+        cot.editAvion(av);
+    }//GEN-LAST:event_InsAvionActionPerformed
+
+    private void AC6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AC6ActionPerformed
+        // TODO add your handling code here:
+        int idb = Integer.parseInt(Busqueda.getText());
+        Base b = cot.traerBase(idb);
+        b.setNombre(nBase1.getText());
+        cot.editBase(b);
+    }//GEN-LAST:event_AC6ActionPerformed
+
+    private void nBase1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nBase1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_nBase1ActionPerformed
+
+    private void AC9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AC9ActionPerformed
+        // TODO add your handling code here:
+        try {
+
+    int numVuelo =
+            Integer.parseInt(tVuelo.getText().trim());
+
+    Date fecha =
+            new SimpleDateFormat("yyyy-MM-dd")
+            .parse(tFecha.getText().trim());
+
+    int codMiembro =
+            Integer.parseInt(tMiembro.getText().trim());
+
+    TripulacionPK pk =
+            new TripulacionPK(
+                    numVuelo,
+                    fecha,
+                    codMiembro
+            );
+
+    Tripulacion t =
+            cot.traerTripulacion(pk);
+
+    if(t == null){
+
+        bola.setText("Tripulación no encontrada");
+        return;
+    }
+
+    t.setTel(
+            Long.parseLong(
+                    tTel.getText().trim()
+            )
+    );
+
+    cot.editTripulacion(t);
+
+    bola.setText("Tripulación actualizada");
+
+} catch(Exception e){
+
+    e.printStackTrace();
+
+    bola.setText("Error al actualizar");
+
+}
+    }//GEN-LAST:event_AC9ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+try {
+
+    int idVuelo =
+            Integer.parseInt(
+                    txtIdVuelo.getText().trim()
+            );
+
+    Vuelo v =
+            cot.traerVuelo(idVuelo);
+
+    if (v == null) {
+
+        bola.setText("Vuelo no encontrado");
+        return;
+    }
+
+    txtCiudadIni.setText(
+            v.getCiuIni()
+    );
+
+    txtDestino.setText(
+            v.getCiuDes()
+    );
+
+    txtHora1.setText(
+            new java.text.SimpleDateFormat("HH-mm-ss")
+            .format(v.getHora())
+    );
+
+    bola.setText("Vuelo encontrado");
+
+} catch (Exception e) {
+
+    e.printStackTrace();
+
+    bola.setText("Error al buscar");
+
+}
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    /**
+     * @param args the command line arguments*/
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AC;
+    private javax.swing.JButton AC1;
+    private javax.swing.JButton AC10;
+    private javax.swing.JButton AC11;
+    private javax.swing.JButton AC12;
+    private javax.swing.JButton AC13;
+    private javax.swing.JButton AC14;
+    private javax.swing.JButton AC15;
+    private javax.swing.JButton AC2;
+    private javax.swing.JButton AC3;
+    private javax.swing.JButton AC4;
+    private javax.swing.JButton AC5;
+    private javax.swing.JButton AC6;
+    private javax.swing.JButton AC9;
+    private javax.swing.JButton BuscarAv;
+    private javax.swing.JTextField Busqueda;
+    private javax.swing.JTextField Busqueda1;
+    private javax.swing.JTextField Busqueda2;
+    private javax.swing.JTextField Busqueda4;
+    private javax.swing.JButton InsAvion;
+    private javax.swing.JLabel Lmiembro;
+    private javax.swing.JLabel Lmiembro1;
+    private javax.swing.JLabel Lviaje;
+    private javax.swing.JLabel Lviaje1;
+    private javax.swing.JLabel Lviaje2;
+    private javax.swing.JLabel Lvuelo;
+    private javax.swing.JLabel Lvuelo1;
+    private javax.swing.JLabel bola;
+    private javax.swing.JButton buscaP;
+    private javax.swing.JTextField dAvion;
+    private javax.swing.JTextField dAvion1;
+    private javax.swing.JTextField dAvion2;
+    private javax.swing.JTextField dAvion3;
+    private javax.swing.JTextField dMiembro;
+    private javax.swing.JTextField dMiembro1;
+    private javax.swing.JTextField dPiloto;
+    private javax.swing.JTextField dPiloto1;
+    private javax.swing.JTextField dPiloto2;
+    private javax.swing.JTextField dPiloto3;
+    private javax.swing.JTextField dPiloto4;
+    private javax.swing.JTextField dPiloto5;
+    private javax.swing.JTextField dPiloto6;
+    private javax.swing.JTextField dPiloto7;
+    private javax.swing.JTextField dTrip;
+    private javax.swing.JTextField dTrip2;
+    private javax.swing.JTextField dTrip3;
+    private javax.swing.JTextField dViaje;
+    private javax.swing.JTextField dViaje1;
+    private javax.swing.JTextField dViaje4;
+    private javax.swing.JTextField dViajef;
+    private javax.swing.JTextField dVuelo;
+    private javax.swing.JTextField dVuelo1;
+    private javax.swing.JTextField dVuelo2;
+    private javax.swing.JButton insP;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField nBase;
-    private javax.swing.JLabel opt;
-    private javax.swing.JLabel opt1;
-    private javax.swing.JLabel opt2;
-    private javax.swing.JLabel opt3;
-    private javax.swing.JLabel opt4;
-    private javax.swing.JLabel opt5;
-    private javax.swing.JLabel opt6;
+    private javax.swing.JTextField nBase1;
+    private javax.swing.JLabel opt10;
+    private javax.swing.JLabel opt11;
+    private javax.swing.JLabel opt12;
+    private javax.swing.JLabel opt13;
+    private javax.swing.JLabel opt14;
+    private javax.swing.JLabel opt15;
+    private javax.swing.JLabel opt16;
+    private javax.swing.JLabel opt17;
+    private javax.swing.JLabel opt18;
+    private javax.swing.JLabel opt19;
+    private javax.swing.JLabel opt20;
+    private javax.swing.JLabel opt7;
+    private javax.swing.JLabel opt8;
+    private javax.swing.JLabel opt9;
+    private javax.swing.JTextField tFecha;
+    private javax.swing.JTextField tMiembro;
+    private javax.swing.JTextField tTel;
+    private javax.swing.JTextField tVuelo;
+    private javax.swing.JTextField txtAvion;
+    private javax.swing.JTextField txtCiudadIni;
+    private javax.swing.JTextField txtDestino;
+    private javax.swing.JTextField txtFecha;
+    private javax.swing.JTextField txtHora1;
+    private javax.swing.JTextField txtIdVuelo;
+    private javax.swing.JTextField txtNumVuelo;
+    private javax.swing.JTextField txtPiloto;
     // End of variables declaration//GEN-END:variables
 }

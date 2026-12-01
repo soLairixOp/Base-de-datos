@@ -112,7 +112,7 @@ public class Base implements Serializable {
 
     @Override
     public String toString() {
-        return "codBase: " + codBase + " nom: "+nombre;
+        return String.valueOf(codBase);
     }
     
 }
